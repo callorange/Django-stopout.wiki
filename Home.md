@@ -13,7 +13,7 @@ JVM: OpenJDK 64-Bit Server VM by JetBrains s.r.o
 
 ***
 
-1. 웹툰 크롤러([crawler.py](crawler.py.md))
+1. 웹툰 크롤러([crawler.py](crawler.py))
     1. 함수
         1. get_url
         2. get_episode_list
