@@ -60,7 +60,7 @@ get_episode_list(webtoon_id, page=1)
 ```
 1. `webtoon_id`: 읽어올 웹툰의 아이디
 1. `page`: 읽어올 페이지. 기본 1페이지.
-    1. 지정된 페이지가 없는 경우 빈 리스트를 반환
+    1. 지정된 페이지가 웹툰 사이트에 없는 경우 빈 리스트를 반환
 
 #### Example
 ```python
@@ -69,13 +69,14 @@ get_episode_list(webtoon_id, page=1)
 >>> for episode in get_episode_list(374974):
 >>>     print(episode)
 ```
-![](crawler.py.img1.png "")
+![페이지를 지정안했을 경우](crawler.py.img1.png "페이지를 지정안했을 경우 1페이지 목록 반환")
 
 ```python
 >>> from crawler import *
 >>> # 네이버 웹툰 심심한 마왕 100페이지 지정.(현재 최대 33페이지)
 >>> for episode in get_episode_list(374974, 100):
 >>>     print(episode)
+![지정한 페이지가 없는 페이지인 경우](crawler.py.img2.png "100페이지가 없어서 빈리스트 반환")
 ```
 
 ***
@@ -178,11 +179,11 @@ True
 
 #### 1. 생성자
 
-1. webtoon_id: 웹툰의 고유번호
-1. episode_id: 에피소드 번호
-1. url_thumbnail: 썸네일 주소
-1. rating: 평점
-1. created_date: 해당 에피소드 등록일자
+1. `webtoon_id`: 웹툰의 고유번호
+1. `episode_id`: 에피소드 번호
+1. `url_thumbnail`: 썸네일 주소
+1. `rating`: 평점
+1. `created_date`: 해당 에피소드 등록일자
 
 ```python
 >>> from crawler import EpisodeData
