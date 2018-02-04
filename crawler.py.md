@@ -49,7 +49,33 @@ get_url(url, method='get', url_param='')
 ...
 ```
 
-### 2. get_episode_list
+
+
+### 2. get_file
+
+지정된 url의 파일을 로컬에 저장한다.
+
+#### Args
+```python
+get_url(url, save_path, save_name)
+```
+1. `url`: 읽어올 url
+2. `save_path`: 저장할 경로
+3. `save_name`: 저장할 파일명
+
+#### Example
+```python
+>>> from crawler import get_file
+>>> get_file('http://comic.naver.com/webtoon/list.nhn', '/usr/.../home/', 'filename')
+...
+>>> get_file('http://comic.naver.com/webtoon/list.nhn', '/usr/.../home/', 'filename')
+...
+```
+
+
+
+
+### 3. get_episode_list
 
 지정한 웹툰 아이디, 페이지를 찾아서 에피소드 리스트를 반환한다.  
 `__all__`에 지정되어있다.
