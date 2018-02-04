@@ -50,33 +50,30 @@ JVM: OpenJDK 64-Bit Server VM by JetBrains s.r.o
             - 에피소드 등록일을 Datetime으로 처리
     1. [django amdin action](https://docs.djangoproject.com/en/2.0/ref/contrib/admin/actions/) 사용
         - admin 사이트에서 커스텀 액션으로 웹툰 정보 갱신 가능하도록 추가
-```python
-#admin.py
-
-class WebtoonPageForm(ActionForm):
-    page = forms.IntegerField(required=False)
-
-
-class WebtoonAdmin(admin.ModelAdmin):
-    actions = ['update_webtoon_info', 'update_webtoon_episode']
-    action_form = WebtoonPageForm
-    def update_webtoon_info(self, request, queryset):
-        # get_webtoon_info 호출
-    update_webtoon_info.short_description = '기본정보 갱신'
-    
-    def update_webtoon_episode(self, request, queryset):
-        # get_episode_list 호출
-    update_webtoon_episode.short_description = '에피소드 리스트 갱신'
-
-admin.site.register(Webtoon, WebtoonAdmin)
-```
-
-    1. Paginator 사용
+        ```python
+        # admin.py
+        
+        class WebtoonPageForm(ActionForm):
+            page = forms.IntegerField(required=False)
+        
+        
+        class WebtoonAdmin(admin.ModelAdmin):
+            actions = ['update_webtoon_info', 'update_webtoon_episode']
+            action_form = WebtoonPageForm
+            def update_webtoon_info(self, request, queryset):
+                # get_webtoon_info 호출
+            update_webtoon_info.short_description = '기본정보 갱신'
+            
+            def update_webtoon_episode(self, request, queryset):
+                # get_episode_list 호출
+            update_webtoon_episode.short_description = '에피소드 리스트 갱신'
+        
+        admin.site.register(Webtoon, WebtoonAdmin)
+        ```
+    3. Paginator 사용
         - 에피소드 리스트 페이지에서 페이징 처리
         
-    1. Front-End Library
+    4. Front-End Library
         - bootstrap 4.0
         - jquery 3.2.1
         - Font-Awesome 5.0.6
-
-    
